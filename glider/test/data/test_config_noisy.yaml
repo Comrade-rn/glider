@@ -1,0 +1,34 @@
+# Test Configuration for Glider GNSS-INS Fusion (Noisy Sensors)
+# This configuration uses higher covariances to simulate noisier sensors
+
+# IMU configuration with higher noise
+imu:
+  covariances:
+    accelerometer: 0.001        # Higher accelerometer noise
+    gyroscope: 0.001            # Higher gyroscope noise
+    integration: 0.01           # Higher preintegration noise
+    heading: 0.25               # Higher heading noise (~15 degrees)
+    roll_pitch: 0.01            # Higher roll/pitch noise
+    bias: 0.01                  # Higher bias noise
+  frame: "enu"
+
+# GPS configuration with higher noise
+gps:
+  covariance: 5.0               # Higher GPS noise (meters)
+
+# Physical constants
+constants:
+  gravity: 9.81
+  bias_num_measurements: 100
+  initial_num_measurements: 4
+
+# Optimizer settings
+optimizer:
+  smooth: true
+  lag_time: 5.0
+
+# GPS to IMU lever arm
+gps_to_imu:
+  x: 0.0
+  y: 0.0
+  z: 0.0
