@@ -256,6 +256,19 @@ if (BUILD_TESTS)
         ${PROJECT_NAME}
     )
 
+    add_executable(data_playback_test test/test_data_playback.cpp)
+    target_link_libraries(data_playback_test
+        GTest::GTest
+        GTest::Main
+        ${PROJECT_NAME}
+    )
+
+    add_executable(data_output_test test/test_data_output.cpp)
+    target_link_libraries(data_output_test
+        GTest::GTest
+        GTest::Main
+        ${PROJECT_NAME}
+    )
 
     add_executable(ros_conversion_test test/test_ros_conversions.cpp)
     target_link_libraries(ros_conversion_test
@@ -273,5 +286,7 @@ if (BUILD_TESTS)
     gtest_discover_tests(odometry_test)
     gtest_discover_tests(odometry_with_cov_test)
     gtest_discover_tests(diff_gps_test)
+    gtest_discover_tests(data_playback_test)
+    gtest_discover_tests(data_output_test)
     gtest_discover_tests(ros_conversion_test)
 endif()

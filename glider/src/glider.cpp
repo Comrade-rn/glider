@@ -39,8 +39,12 @@ Glider::Glider(const std::string& path)
 
 void Glider::initializeLogging(const Parameters& params) const
 {
-    // initialize GLog
-    google::InitGoogleLogging("Glider");
+    // initialize GLog only once using a static flag
+    static bool logging_initialized = false;
+    if (!logging_initialized) {
+        google::InitGoogleLogging("Glider");
+        logging_initialized = true;
+    }
 
     FLAGS_log_dir = params.log_dir;
     if (params.log) FLAGS_alsologtostderr = 1;

@@ -27,6 +27,17 @@ optimizer:
   smooth: true                  # Use fixed-lag smoother (true) or iSAM2 (false)
   lag_time: 5.0                 # Smoothing window in seconds
 
+# Differential GPS from Motion settings
+dgpsfm:
+  enable: true                  # Enable differential GPS from motion
+  integration_threshold: 1.0    # Integration threshold
+  covariance: 0.03              # DGPSFM covariance
+
+# Logging settings
+logging:
+  stdout: true                  # Output log statements to terminal
+  directory: "/workspace/glider/test/data/output/logs"  # Directory for log files (absolute path in Docker)
+
 # GPS to IMU lever arm (translation from GPS antenna to IMU)
 gps_to_imu:
   x: 0.0                        # East offset (meters)
