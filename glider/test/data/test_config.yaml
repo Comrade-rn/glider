@@ -1,0 +1,34 @@
+# Test Configuration for Glider GNSS-INS Fusion
+# This configuration is optimized for test data playback
+
+# IMU configuration
+imu:
+  covariances:
+    accelerometer: 0.00001      # Accelerometer noise (m/s^2)^2
+    gyroscope: 0.00001          # Gyroscope noise (rad/s)^2
+    integration: 0.001          # IMU preintegration noise
+    heading: 0.09               # Heading/yaw noise (~5 degrees in radians)
+    roll_pitch: 0.001           # Roll/pitch orientation noise
+    bias: 0.001                 # Bias estimation noise
+  frame: "enu"                  # Coordinate frame: "enu" or "ned"
+
+# GPS configuration
+gps:
+  covariance: 2.0               # GPS position noise (meters)
+
+# Physical constants
+constants:
+  gravity: 9.81                 # Gravitational acceleration (m/s^2)
+  bias_num_measurements: 100    # Number of IMU samples for bias calibration
+  initial_num_measurements: 4   # Number of GPS samples before publishing
+
+# Optimizer settings
+optimizer:
+  smooth: true                  # Use fixed-lag smoother (true) or iSAM2 (false)
+  lag_time: 5.0                 # Smoothing window in seconds
+
+# GPS to IMU lever arm (translation from GPS antenna to IMU)
+gps_to_imu:
+  x: 0.0                        # East offset (meters)
+  y: 0.0                        # North offset (meters)
+  z: 0.0                        # Up offset (meters)
